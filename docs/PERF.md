@@ -136,11 +136,12 @@ match is longer. The chain length and the nice-match cutoff grow by level.
 - On this data the level now changes both the size and the work: the word
   part has long, overlapping repeats at many distances, so higher levels find
   better matches and the output shrinks from level 1 to 6 to 9.
-- Honest gaps against the 0.2.0 targets (M7): decompression is about 1/90 of
-  zlib's throughput (target: at least 1/15), and level-1 compression is about
-  1/4 of zlib's level 1 (target: at least 1/3). Compressed size at levels 6
-  and 9 is about 3.7% larger than zlib's (target: within 3%). These are the
-  gaps M7 closes.
+- The 0.2.0 targets (M7) were not met by 0.2.0: decompression was about 1/90
+  of zlib's throughput, level-1 compression about 1/4 of zlib's level 1, and
+  sizes at levels 6 and 9 about 3.7% larger than zlib's. 0.2.1 (M8) met all
+  three: see the tables above (level-1 decompression about 1/14 of zlib's,
+  level-1 compression about 2/5 of zlib's level 1, and sizes at levels 6 and
+  9 within 2.1% of zlib's).
 - Numbers are from a single run on macOS arm64 (Apple Silicon), Swift 5.10+,
   release build. Throughput varies by machine; rerun the scripts to compare
   on your own hardware.
